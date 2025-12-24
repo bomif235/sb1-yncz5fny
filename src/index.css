@@ -1,0 +1,117 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #050505;
+  color: #fafafa;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1a1a1a;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2a2a2a;
+}
+
+textarea:focus,
+input:focus {
+  outline: none;
+}
+
+.glass-input {
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border: 0.5px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 0.3s ease;
+}
+
+.glass-input:focus-within {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.action-btn {
+  background: #fafafa;
+  color: #050505;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition: all 0.2s ease;
+}
+
+.action-btn:hover:not(:disabled) {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+.action-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.action-btn:disabled {
+  opacity: 0.2;
+  cursor: not-allowed;
+}
+
+/* Sandpack Headless Mode - Remove all default UI */
+.sp-wrapper,
+.sp-layout {
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+.sp-stack {
+  background: transparent !important;
+}
+
+.sp-preview-container {
+  border: none !important;
+  background: white !important;
+}
+
+.sp-preview-iframe {
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+/* Hide Sandpack chrome */
+.sp-tabs,
+.sp-tab-button,
+.sp-navigator,
+.sp-preview-actions {
+  display: none !important;
+}
+
+/* Smooth fade in for preview */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
